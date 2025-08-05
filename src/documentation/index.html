@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brick Game - Tetris</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      line-height: 1.6;
+      margin: 40px;
+      background: #e1e1e1;
+      color: #333;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    ul {
+      max-width: 700px;
+      margin: auto;
+    }
+    p {
+      max-width: 700px;
+      margin: 1rem auto;
+    }
+    img {
+      display: block;
+      margin: 20px auto;
+      max-width: 45%;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Brick Game Documentation</h1>
+
+  <h2>Introduction</h2>
+  <p>
+    This Brick-Game is a terminal-based version of the Tetris, developed entirely in C using <code>ncurses</code>. 
+    The game implements all core mechanics including movement, rotation, line clearing, level progression, scoring, and high score tracking. 
+    The logic is structured around a finite state machine, separating game states (Start, Spawn, Moving, Collide, Paused, Gameover) and associated actions.
+  </p>
+
+  <h2>User Manual</h2>
+  <ul>
+    <li><strong>Start Game:</strong> Press <code>Enter</code> to begin.</li>
+    <li><strong>Move Left / Right:</strong> Use <code>←</code> or <code>→</code>.</li>
+    <li><strong>Rotate Figure:</strong> Press <code>↑</code>.</li>
+    <li><strong>Drop Figure:</strong> Press <code>↓</code> to instantly drop the figure.</li>
+    <li><strong>Pause / Resume:</strong> Press <code>p</code>.</li>
+    <li><strong>Exit:</strong> Press <code>Esc</code>.</li>
+  </ul>
+  <p>
+    Score increases based on the number of lines cleared at once. Levels increase automatically, reducing the delay between automatic figure drops. 
+    The game ends when a new figure cannot be spawned at the top.
+  </p>
+
+  <h2>Modules Overview</h2>
+  <ul>
+    <li><strong>FSM Module:</strong> Manages state transitions and input signals.</li>
+    <li><strong>Backend Module:</strong> Maintains the game field, collision logic, and line clearing.</li>
+    <li><strong>Figure Module:</strong> Handles tetromino generation, movement, rotation, and boundary checks.</li>
+    <li><strong>Score Module:</strong> Tracks score, high score, lines cleared, level, and drop speed.</li>
+    <li><strong>Frontend (CLI):</strong> Uses ncurses to render field, figures, score, and menus.</li>
+  </ul>
+
+  <h2>Finite State Machine (FSM)</h2>
+  <p>
+    This diagram shows the game’s finite state machine used to control logic:
+  </p>
+  <img src="fsm.jpg" alt="FSM Diagram">
+
+</body>
+</html>
